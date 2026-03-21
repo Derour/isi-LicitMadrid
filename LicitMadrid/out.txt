@@ -1,9 +1,0 @@
-Iniciando el prototipo de Scraper para LicitMadrid...
-Intentando conectar con el BOE (Contratos del Sector Público)...
-
-¡Conexión exitosa al servidor del Estado! Código 200 recibido.
-Extrayendo pliegos...
-
---- ÚLTIMAS LICITACIONES PÚBLICAS EXTRAÍDAS ---
-
-¡Prototipo 100% realista del Sprint 2 superado con éxito!
