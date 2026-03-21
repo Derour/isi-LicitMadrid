@@ -1,0 +1,125 @@
+/* App.css - Estilos base del Dashboard LicitMadrid */
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Barra de navegación superior --- */
+.top-navbar {
+  background-color: #1e293b; /* Color oscuro profesional */
+  color: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 1000; /* Asegura que la barra esté encima del mapa */
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  color: #3b82f6; /* Acento azul */
+}
+
+.navbar-brand h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.navbar-menu span {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* --- Área de contenido principal --- */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Contenedor tipo tarjeta que envuelve el mapa */
+.map-wrapper-card {
+  width: 100%;
+  max-width: 1400px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  /* Sombra suave y profesional */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  padding: 16px; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* El mapa de Leaflet */
+.leaflet-map-element {
+  flex: 1;
+  min-height: 70vh; /* Requisito: que ocupe al menos un 70vh de alto */
+  width: 100%;
+  border-radius: 12px; /* Bordes redondeados del mapa */
+  z-index: 10;
+}
+
+/* --- Estilado de los popups --- */
+.custom-popup .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.popup-content strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.popup-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 16px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.detail-value {
+  color: #1f2937;
+}
+
+.font-semibold {
+  font-weight: 600;
+  color: #059669; /* Verde para el dinero */
+}
