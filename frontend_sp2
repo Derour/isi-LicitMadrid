@@ -1,13 +1,9 @@
-## 🚀 Guía de Ejecución Local (Evaluación del Profesor)
+🚀 Guía de Ejecución Local (Evaluación del Profesor)
 
 Sigue estos 3 sencillos pasos para probar la interfaz del prototipo en local:
 
-1. **Instalación de módulos**: Sitúate dentro de esta carpeta (`frontend`) y descarga los paquetes de `package.json`:
-   ```bash
+Instalación de módulos: Sitúate dentro de la carpeta (`frontend`) y descarga los paquetes de package.json:
    npm install
-   ```
-2. **Arrancar el Servidor**:
-   ```bash
+Arrancar el Servidor:
    npm run dev
-   ```
-3. **Visualización**: Abre la URL `http://localhost:5173/` (o la que indique la consola) en cualquier navegador moderno.
+Visualización: Abre la URL `http://localhost:5173/` (o la que indique la consola) en cualquier navegador moderno.
