@@ -71,7 +71,7 @@ python3 -m uvicorn main:app --reload
 - Comprobación general (Health Check): `http://127.0.0.1:8000/`
 - **Extracción de Datos (El Endpoint principal):** `http://127.0.0.1:8000/api/licitaciones`
 - Documentación Interactiva (Swagger UI generada sola): `http://127.0.0.1:8000/docs`
-- 
+
 ---
 
 ## 🚧 Estado actual
