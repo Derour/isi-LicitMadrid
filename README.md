@@ -10,19 +10,21 @@ Este proyecto tiene como objetivo extraer, geolocalizar y mostrar en un mapa int
 
 Para mantener el código ordenado, evitar conflictos y aplicar metodologías ágiles, hemos dividido el desarrollo del **Sprint 2** en ramas independientes. 
 
-⚠️ **IMPORTANTE PARA LA EVALUACIÓN:** El código fuente, los prototipos y las instrucciones de ejecución detalladas se encuentran en sus respectivas ramas. Por favor, cambia a la rama correspondiente para evaluar cada módulo:
+⚠️ **IMPORTANTE PARA LA EVALUACIÓN:** Las instrucciones exactas paso a paso para ejecutar el proyecto, levantar los servidores y realizar las pruebas técnicas se encuentran unificadas en la rama de **Testing**. 
 
-### 1. Rama `Backend` 
-Contiene la arquitectura del servidor y el motor de extracción de datos.
-- **Tecnologías:** Python 3, FastAPI, BeautifulSoup4.
-- **Hitos del Sprint 2:** Scraper robusto con medidas antibloqueo (User-Agent simulación) y API REST con endpoints y CORS configurados.
-- 📄 *Consulta el `README.md` de esta rama para ver las instrucciones de despliegue con Uvicorn.*
+Por favor, navega a las siguientes ramas para evaluar cada módulo:
 
-### 2. Rama `Frontend`
-Contiene el Mockup de la Interfaz Gráfica (GUI) y la Experiencia de Usuario (UX).
-- **Tecnologías:** React 18, Vite 4, Leaflet.
-- **Hitos del Sprint 2:** Dashboard interactivo, renderizado de mapa base (OpenStreetMap) y marcadores geolocalizados con *Popups* interactivos basados en datos de prueba (Mockup).
-- 📄 *Consulta el `README.md` de esta rama para ver las instrucciones de arranque con Node/npm.*
+### 1. Rama `Testing` 🛠️ (INSTRUCCIONES DE EJECUCIÓN)
+- **Contenido:** Scripts de prueba de geolocalización (Nominatim) y el `README.md` principal de evaluación.
+- 📄 **Profesor:** Por favor, dirígete al `README.md` de esta rama para ver los pasos exactos de instalación y ejecución local de todo el sistema.
+
+### 2. Rama `Backend` ⚙️
+- **Contenido:** Arquitectura del servidor y motor de extracción de datos.
+- **Hitos del Sprint 2:** Scraper robusto con medidas antibloqueo (simulación User-Agent) y API REST (FastAPI) con endpoints y CORS configurados.
+
+### 3. Rama `Frontend` 🖥️
+- **Contenido:** Mockup de la Interfaz Gráfica (GUI) y la Experiencia de Usuario (UX).
+- **Hitos del Sprint 2:** Dashboard interactivo, renderizado de mapa base (React + Leaflet) y marcadores geolocalizados con *Popups* interactivos basados en datos simulados.
 
 ---
 
