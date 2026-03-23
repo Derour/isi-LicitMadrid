@@ -2,8 +2,7 @@
 
 ## 🧩 Arquitectura
 
-En este sprint, la aplicación está dividida en dos partes independientes.
-Para cada parte actualmente hay un archivo que contiene los pasos para probar dicha parte de:
+En este sprint, la aplicación está dividida en dos partes independientes:
 
 - 🔹 **Frontend**
 - 🔹 **Backend**
