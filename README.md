@@ -43,7 +43,6 @@ El backend, por su parte, se encuentra en una fase funcional básica:
 
 - 📡 Muestra en terminal el estado de cada módulo durante la ejecución
 - 📁 Tiene acceso a directorios locales para la visualización de datos
----
 
 ### 💻 Instrucciones para ejecutar backend
 
@@ -72,6 +71,8 @@ python3 -m uvicorn main:app --reload
 - Comprobación general (Health Check): `http://127.0.0.1:8000/`
 - **Extracción de Datos (El Endpoint principal):** `http://127.0.0.1:8000/api/licitaciones`
 - Documentación Interactiva (Swagger UI generada sola): `http://127.0.0.1:8000/docs`
+- 
+---
 
 ## 🚧 Estado actual
 
