@@ -68,10 +68,9 @@ Arrancamos el motor de Uvicorn/FastAPI utilizando el módulo de Python:
 python3 -m uvicorn main:app --reload
 ```
 
-#### 4. Prueba del profesor
+#### 4. Visualización de datos
 - Comprobación general (Health Check): `http://127.0.0.1:8000/`
 - **Extracción de Datos (El Endpoint principal):** `http://127.0.0.1:8000/api/licitaciones`
-   *(Aquí obtendrá el objeto JSON puro listo para el React/JS)*
 - Documentación Interactiva (Swagger UI generada sola): `http://127.0.0.1:8000/docs`
 
 ## 🚧 Estado actual
