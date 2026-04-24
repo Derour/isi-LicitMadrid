@@ -20,6 +20,9 @@ class Licitacion(Base):
     enlace = Column(String)
     fecha_publicacion = Column(String)  # Guardamos la fecha que da el BOE como string original
     descripcion = Column(String)
+    tipo = Column(String, index=True)  # Nuevo campo para filtrar por tipo
+    organo = Column(String, index=True, nullable=True) # Sede Oficial / Órgano de Contratación
+    fecha_fin_oferta = Column(String) # Fecha fin de presentación de oferta
     
     # Campo para calcular y gestionar la expiración automática
     fecha_expiracion_dt = Column(Date, index=True)

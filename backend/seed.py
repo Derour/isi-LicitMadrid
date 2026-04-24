@@ -41,17 +41,20 @@ descripciones = [
     'Proyecto de renovación de infraestructuras públicas. Plazo de ejecución: 12 meses.'
 ]
 
+tipos = ['Obras', 'Servicios', 'Suministros']
+
 for i in range(106, 131):
     lic = Licitacion(
-        id=f'BOE-B-2026-{i}',
+        id=f'MAD-C-2026-{i}',
         titulo=titulos[i - 106],
-        enlace=f'https://www.boe.es/buscar/doc.php?id=BOE-B-2026-{i}',
+        enlace=f'https://contratacion.madrid.es/en-licitacion/MAD-C-2026-{i}',
         fecha_publicacion=(hoy - timedelta(days=random.randint(0, 15))).strftime("%a, %d %b %Y 09:00:00 +0100"),
         descripcion=random.choice(descripciones),
+        tipo=random.choice(tipos),
         fecha_expiracion_dt=hoy + timedelta(days=30)
     )
     if not db.query(Licitacion).filter_by(id=lic.id).first():
         db.add(lic)
 
 db.commit()
-print('25 licitaciones insertadas en la base de datos.')
+print('25 licitaciones de Madrid insertadas en la base de datos.')

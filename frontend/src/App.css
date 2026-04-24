@@ -1,298 +1,514 @@
-/* App.css - Dashboard LicitMadrid — Integración Frontend + Backend */
+/* App.css - Dashboard LicitMadrid â IntegraciÃ³n Frontend + Backend */
 
 /* ====================== LAYOUT GENERAL ====================== */
+
+* {
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+}
+
 .dashboard-layout {
+
   display: flex;
+
   flex-direction: column;
+
   min-height: 100vh;
+
   background: #f0f2f5;
+
 }
 
 /* ====================== NAVBAR ====================== */
+
 .top-navbar {
+
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+
   color: #f8fafc;
+
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
+
   padding: 0 28px;
+
   height: 64px;
+
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
   z-index: 1000;
+
   position: sticky;
+
   top: 0;
+
 }
 
 .navbar-brand {
+
   display: flex;
+
   align-items: center;
+
   gap: 12px;
+
 }
 
 .logo-icon {
+
   color: #60a5fa;
+
   filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.4));
+
 }
 
 .navbar-brand h1 {
+
   font-size: 1.3rem;
+
   font-weight: 700;
+
   margin: 0;
+
   letter-spacing: 0.5px;
+
   background: linear-gradient(90deg, #f8fafc, #94a3b8);
+
   -webkit-background-clip: text;
+
   -webkit-text-fill-color: transparent;
+
   background-clip: text;
+
 }
 
 .navbar-status-area {
+
   display: flex;
+
   align-items: center;
+
   gap: 16px;
+
 }
 
 /* ---- Status Badge ---- */
+
 .status-badge {
+
   display: flex;
+
   align-items: center;
+
   gap: 8px;
+
   padding: 6px 14px;
+
   border-radius: 20px;
+
   font-size: 0.8rem;
+
   font-weight: 500;
+
   transition: all 0.3s ease;
+
 }
 
 .status-online {
+
   background: rgba(34, 197, 94, 0.15);
+
   color: #4ade80;
+
   border: 1px solid rgba(34, 197, 94, 0.25);
+
 }
 
 .status-offline {
+
   background: rgba(239, 68, 68, 0.15);
+
   color: #f87171;
+
   border: 1px solid rgba(239, 68, 68, 0.25);
+
 }
 
 .status-dot {
+
   width: 8px;
+
   height: 8px;
+
   border-radius: 50%;
+
   animation: pulse-dot 2s infinite;
+
 }
 
 .status-online .status-dot {
+
   background: #4ade80;
+
   box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+
 }
 
 .status-offline .status-dot {
+
   background: #f87171;
+
   box-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
+
 }
 
 @keyframes pulse-dot {
+
   0%, 100% { opacity: 1; transform: scale(1); }
+
   50% { opacity: 0.5; transform: scale(0.85); }
+
 }
 
 /* ---- Reload Button ---- */
+
 .btn-reload {
+
   display: flex;
+
   align-items: center;
+
   gap: 6px;
+
   padding: 7px 16px;
+
   border: 1px solid rgba(148, 163, 184, 0.3);
+
   border-radius: 8px;
+
   background: rgba(255, 255, 255, 0.07);
+
   color: #cbd5e1;
+
   font-size: 0.82rem;
+
   font-weight: 500;
+
   cursor: pointer;
+
   transition: all 0.25s ease;
+
   font-family: inherit;
+
 }
 
 .btn-reload:hover:not(:disabled) {
+
   background: rgba(255, 255, 255, 0.14);
+
   color: #f8fafc;
+
   border-color: rgba(148, 163, 184, 0.5);
+
   transform: translateY(-1px);
+
 }
 
 .btn-reload:disabled {
+
   opacity: 0.5;
+
   cursor: not-allowed;
+
 }
 
 .btn-reload .spin {
+
   animation: spin 1s linear infinite;
+
 }
 
 @keyframes spin {
+
   from { transform: rotate(0deg); }
+
   to { transform: rotate(360deg); }
+
 }
 
 /* ====================== SUMMARY BAR (KPIs) ====================== */
+
 .summary-bar {
+
   display: flex;
+
   gap: 20px;
+
   padding: 20px 28px;
+
   overflow-x: auto;
+
 }
 
 .kpi-card {
+
   display: flex;
+
   align-items: center;
+
   gap: 14px;
+
   background: #ffffff;
+
   border-radius: 14px;
+
   padding: 18px 24px;
+
   min-width: 200px;
+
   flex: 1;
+
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+
   border: 1px solid rgba(0, 0, 0, 0.04);
+
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+
 }
 
 .kpi-card:hover {
+
   transform: translateY(-2px);
+
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
 }
 
 .kpi-icon {
+
   font-size: 1.6rem;
+
   width: 44px;
+
   height: 44px;
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
   background: #f0f4ff;
+
   border-radius: 12px;
+
 }
 
 .kpi-info {
+
   display: flex;
+
   flex-direction: column;
+
   gap: 2px;
+
 }
 
 .kpi-value {
+
   font-size: 1.5rem;
+
   font-weight: 700;
+
   color: #0f172a;
+
   line-height: 1.2;
+
 }
 
 .kpi-value-sm {
+
   font-size: 0.9rem;
+
   font-weight: 600;
+
 }
 
 .kpi-label {
+
   font-size: 0.78rem;
+
   color: #64748b;
+
   font-weight: 500;
+
   text-transform: uppercase;
+
   letter-spacing: 0.4px;
+
 }
 
 /* ====================== MAIN CONTENT (Two-panel) ====================== */
+
 .main-content {
+
   flex: 1;
+
   display: grid;
+
   grid-template-columns: 1fr 1fr;
+
   gap: 20px;
+
   padding: 0 28px 28px;
+
   min-height: 0;
+
 }
 
 /* ---- Panel Headers ---- */
+
 .panel-header {
+
   padding: 20px 24px 16px;
+
   border-bottom: 1px solid #e8ecf1;
+
 }
 
 .panel-header h2 {
+
   font-size: 1.1rem;
+
   font-weight: 700;
+
   color: #0f172a;
+
   margin: 0 0 4px;
+
 }
 
 .panel-subtitle {
+
   font-size: 0.8rem;
+
   color: #94a3b8;
+
   font-weight: 500;
+
 }
 
 /* ====================== PANEL LICITACIONES ====================== */
+
 .panel-licitaciones {
+
   background: #ffffff;
+
   border-radius: 16px;
+
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+
   border: 1px solid rgba(0, 0, 0, 0.04);
+
   display: flex;
+
   flex-direction: column;
+
   overflow: hidden;
+
 }
 
 .licitaciones-list {
+
   flex: 1;
+
   overflow-y: auto;
+
   padding: 12px 16px 16px;
+
   display: flex;
+
   flex-direction: column;
+
   gap: 12px;
+
   max-height: calc(100vh - 280px);
+
 }
 
 /* Scrollbar personalizado */
+
 .licitaciones-list::-webkit-scrollbar {
+
   width: 6px;
+
 }
 
 .licitaciones-list::-webkit-scrollbar-track {
+
   background: transparent;
+
 }
 
 .licitaciones-list::-webkit-scrollbar-thumb {
+
   background: #cbd5e1;
+
   border-radius: 3px;
+
 }
 
 .licitaciones-list::-webkit-scrollbar-thumb:hover {
+
   background: #94a3b8;
+
 }
 
-/* ---- Licitación Card ---- */
+/* ---- LicitaciÃ³n Card ---- */
+
 .licitacion-card {
+
   padding: 18px 20px;
+
   border-radius: 12px;
-  border: 1px solid #e8ecf1;
+
+  border: 2px solid transparent;
+
   background: #fafbfc;
+
   transition: all 0.25s ease;
+
   animation: fadeSlideIn 0.4s ease both;
+
+  cursor: pointer;
+
 }
 
 .licitacion-card:hover {
-  border-color: #c7d2fe;
+
   background: #f8f9ff;
+
   box-shadow: 0 4px 16px rgba(99, 102, 241, 0.08);
+
   transform: translateY(-1px);
+
+}
+
+
+.licitacion-card.highlighted {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+  transform: scale(1.02);
 }
 
 @keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .licitacion-header {
@@ -438,25 +654,20 @@
   .main-content {
     grid-template-columns: 1fr;
   }
-
   .licitaciones-list {
     max-height: 50vh;
   }
-
   .summary-bar {
     padding: 16px 20px;
     gap: 12px;
   }
-
   .kpi-card {
     min-width: 160px;
     padding: 14px 18px;
   }
-
   .top-navbar {
     padding: 0 16px;
   }
-
   .main-content {
     padding: 0 16px 16px;
   }
@@ -466,16 +677,154 @@
   .summary-bar {
     flex-direction: column;
   }
-
   .navbar-brand h1 {
     font-size: 1rem;
   }
-
   .status-badge span:last-child {
     display: none;
   }
-
   .btn-reload span {
     display: none;
   }
+}
+
+/* ====================== BUSCADOR ====================== */
+.filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+  background-color: var(--surface-color);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+.search-box {
+  width: 100%;
+}
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus {
+  border-color: #3b82f6;
+}
+.filter-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.filter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover {
+  background: #f1f5f9;
+}
+.filter-btn.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+/* ====================== FILTRO CALENDARIO ====================== */
+.date-filter-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.date-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.date-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #334155;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+.date-input:focus {
+  border-color: #3b82f6;
+}
+.date-clear-btn {
+  margin-top: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.date-clear-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #ef4444;
+}
+
+/* Card Dates Styling */
+.licitacion-dates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.licitacion-fecha-fin {
+  font-size: 0.72rem;
+  color: #e11d48;
+  font-weight: 600;
+  background: #fff1f2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #ffe4e6;
 }

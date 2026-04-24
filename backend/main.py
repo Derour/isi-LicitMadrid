@@ -4,27 +4,34 @@ from fastapi.middleware.cors import CORSMiddleware
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.interval import IntervalTrigger
 
-from database import init_db
-from scraper import ejecutar_scraper_boe, obtener_licitaciones_bd
+import os
+from database import init_db, DATABASE_URL
+from scraper import ejecutar_scraper_madrid, obtener_licitaciones_bd
 
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Eliminar la BD antigua si existe para asegurar que se crea con el nuevo esquema 'tipo'
+    db_path = DATABASE_URL.replace("sqlite:///", "")
+    if os.path.exists(db_path):
+        os.remove(db_path)
+        print("[API] Base de datos antigua eliminada para actualizar esquema.")
+        
     # Inicializa la base de datos (crea las tablas si no existen)
     print("[API] Inicializando la Base de Datos SQLite...")
     init_db()
     
     # Ejecuta un scrapeo inicial
     print("[API] Ejecutando extracción inicial...")
-    ejecutar_scraper_boe()
+    ejecutar_scraper_madrid()
     
     # Configura el scheduler para actualizar cada 12 horas
     print("[API] Configurando el Scheduler en background (12 horas)...")
     scheduler = BackgroundScheduler()
     scheduler.add_job(
-        ejecutar_scraper_boe,
+        ejecutar_scraper_madrid,
         trigger=IntervalTrigger(hours=12),
-        id='scraper_boe_job',
-        name='Actualiza Licitaciones del BOE',
+        id='scraper_madrid_job',
+        name='Actualiza Licitaciones de la Comunidad de Madrid',
         replace_existing=True
     )
     scheduler.start()
@@ -64,6 +71,6 @@ def get_licitaciones():
     datos = obtener_licitaciones_bd()
     return {
         "total": len(datos), 
-        "fuente": "BOE Contratos del Sector Público (BD SQLite)",
+        "fuente": "Portal de Contratación de la Comunidad de Madrid (BD SQLite)",
         "licitaciones": datos
     }
