@@ -3,3 +3,10 @@ uvicorn
 requests
 beautifulsoup4
 curl_cffi
+apscheduler
+python-telegram-bot==21.1.1
+python-dotenv
+google-generativeai
+sqlalchemy
+pytest
+httpx

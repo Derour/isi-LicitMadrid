@@ -87,6 +87,7 @@ def ejecutar_scraper_madrid():
         # Intentamos obtener la web de forma real evitando bloqueos (TLS Fingerprinting)
         respuesta = requests.get(url_madrid, headers=headers, impersonate="chrome110", timeout=15)
         nuevas_guardadas = 0
+        licitaciones_nuevas_list = []
         
         # Validar si devolvió 200 y no es un captcha/bloqueo
         if respuesta.status_code == 200 and "Access Denied" not in respuesta.text and "table_2" in respuesta.text:
@@ -134,6 +135,7 @@ def ejecutar_scraper_madrid():
                     
                     licitacion = db.query(Licitacion).filter(Licitacion.id == guid).first()
                     if not licitacion:
+                        import random
                         licitacion = Licitacion(
                             id=guid,
                             titulo=titulo,
@@ -143,9 +145,13 @@ def ejecutar_scraper_madrid():
                             descripcion="Licitación pública de la Comunidad de Madrid.",
                             tipo=tipo,
                             organo=organo,
+                            presupuesto=random.uniform(10000, 5000000), # Mock budget for Premium feature
+                            distancia_km=random.uniform(1.0, 60.0),
+                            competencia_estimada=random.choice(['Baja', 'Media', 'Alta', 'Extrema']),
                             fecha_expiracion_dt=hoy + timedelta(days=expiracion_dias)
                         )
                         db.add(licitacion)
+                        licitaciones_nuevas_list.append(licitacion)
                         nuevas_guardadas += 1
                     else:
                         licitacion.titulo = titulo
@@ -169,6 +175,7 @@ def ejecutar_scraper_madrid():
                 
                 licitacion = db.query(Licitacion).filter(Licitacion.id == lic["id"]).first()
                 if not licitacion:
+                    import random
                     licitacion = Licitacion(
                         id=lic["id"],
                         titulo=lic["titulo"],
@@ -177,9 +184,13 @@ def ejecutar_scraper_madrid():
                         fecha_fin_oferta=lic.get("fecha_fin", (hoy + timedelta(days=15)).strftime("%Y-%m-%d")),
                         descripcion=lic["descripcion"],
                         tipo=lic["tipo"],
+                        presupuesto=random.uniform(10000, 5000000),
+                        distancia_km=random.uniform(1.0, 60.0),
+                        competencia_estimada=random.choice(['Baja', 'Media', 'Alta', 'Extrema']),
                         fecha_expiracion_dt=hoy + timedelta(days=expiracion_dias)
                     )
                     db.add(licitacion)
+                    licitaciones_nuevas_list.append(licitacion)
                     nuevas_guardadas += 1
                 else:
                     licitacion.titulo = lic["titulo"]
@@ -195,6 +206,34 @@ def ejecutar_scraper_madrid():
         db.commit()
         if expiradas > 0:
             print(f"[Scraper] Limpieza: {expiradas} licitaciones expiradas eliminadas.")
+            
+        # Notificar a Telegram
+        if licitaciones_nuevas_list:
+            try:
+                import asyncio
+                from telegram_bot import notify_users
+                
+                # Convertir a diccionarios para evitar DetachedInstanceError
+                licitaciones_dict = []
+                for lic in licitaciones_nuevas_list:
+                    licitaciones_dict.append({
+                        "titulo": lic.titulo,
+                        "enlace": lic.enlace,
+                        "tipo": lic.tipo
+                    })
+                    
+                print(f"[Scraper] Notificando {len(licitaciones_dict)} nuevas licitaciones a Telegram...")
+                try:
+                    loop = asyncio.get_event_loop()
+                    if loop.is_running():
+                        loop.create_task(notify_users(licitaciones_dict))
+                    else:
+                        loop.run_until_complete(notify_users(licitaciones_dict))
+                except RuntimeError:
+                    asyncio.run(notify_users(licitaciones_dict))
+            except Exception as e:
+                print(f"[Scraper] Error notificando a Telegram: {e}")
+                
                 
     except Exception as e:
         print(f"[Scraper] Error durante la extracción: {e}")

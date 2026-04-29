@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, Column, String, Date
+from sqlalchemy import create_engine, Column, String, Date, Float
 from sqlalchemy.orm import declarative_base, sessionmaker
 from datetime import date, timedelta
 import os
@@ -24,8 +24,40 @@ class Licitacion(Base):
     organo = Column(String, index=True, nullable=True) # Sede Oficial / Órgano de Contratación
     fecha_fin_oferta = Column(String) # Fecha fin de presentación de oferta
     
+    # Campo Premium
+    presupuesto = Column(Float, nullable=True)
+    distancia_km = Column(Float, nullable=True)
+    competencia_estimada = Column(String, nullable=True)
+    
     # Campo para calcular y gestionar la expiración automática
     fecha_expiracion_dt = Column(Date, index=True)
+
+class TelegramUser(Base):
+    __tablename__ = "telegram_users"
+    
+    chat_id = Column(String, primary_key=True, index=True)
+    state = Column(String, default="START")  # Para manejar el estado de la conversación si es necesario
+    username = Column(String, nullable=True)
+    
+    # Campos de Perfil B2B
+    empresa_sector = Column(String, nullable=True)
+    empresa_tamano = Column(String, nullable=True)
+    ubicacion_ref = Column(String, nullable=True) # "Lat,Lon" o "Calle, Ciudad"
+
+class Favorito(Base):
+    __tablename__ = "favoritos"
+    
+    id = Column(String, primary_key=True, index=True) # UUID
+    chat_id = Column(String, index=True) # FK a TelegramUser
+    licitacion_id = Column(String, index=True) # FK a Licitacion
+
+class Suscripcion(Base):
+    __tablename__ = "suscripciones"
+    
+    id = Column(String, primary_key=True, index=True) # UUID
+    chat_id = Column(String, index=True) # FK a TelegramUser
+    tipo = Column(String, nullable=True)
+    organo = Column(String, nullable=True)
 
 # Crea las tablas si no existen
 def init_db():

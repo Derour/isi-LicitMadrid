@@ -44,3 +44,10 @@ Thumbs.db
 backend/detail.html
 backend/doc.xml
 backend/test.html
+backend/server.log
+backend/start_server.py
+backend/test_gemini.py
+backend/list_models.py
+
+# Environment
+.env

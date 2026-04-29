@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+server.log
+start_server.py
+test_gemini.py
+list_models.py

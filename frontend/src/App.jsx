@@ -29,6 +29,16 @@ function App() {
 
   const posicionCentral = [40.4168, -3.7038];
 
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+  }, [isDarkMode]);
+
   const cargarDatos = useCallback(async () => {
     setCargando(true);
     setError(null);
@@ -171,15 +181,19 @@ function App() {
   };
 
   const seleccionarLicitacion = (id) => {
-    setLicitacionSeleccionada(id);
-    const element = document.getElementById(`licitacion-${id}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (licitacionSeleccionada === id) {
+      setLicitacionSeleccionada(null); // Toggle off if clicked again
+    } else {
+      setLicitacionSeleccionada(id);
+      const element = document.getElementById(`licitacion-${id}`);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   };
 
   return (
-    <div className="dashboard-layout">
+    <div className={`dashboard-layout ${isDarkMode ? 'dark' : ''}`}>
       {/* Barra de navegación superior */}
       <nav className="top-navbar" id="main-navbar">
         <div className="navbar-brand">
@@ -189,9 +203,16 @@ function App() {
           <h1>LicitMadrid</h1>
         </div>
         <div className="navbar-status-area">
+          <button 
+            className="theme-toggle-btn" 
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            title="Alternar Modo Oscuro"
+          >
+            {isDarkMode ? '☀️ Claro' : '🌙 Oscuro'}
+          </button>
           <div className={`status-badge ${conectado ? 'status-online' : 'status-offline'}`} id="connection-status">
             <span className="status-dot"></span>
-            <span>{conectado ? 'Backend conectado' : 'Backend offline'}</span>
+            <span>{conectado ? 'En Funcionamiento' : 'Backend offline'}</span>
           </div>
           <button className="btn-reload" onClick={cargarDatos} disabled={cargando} id="btn-reload-data">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={cargando ? 'spin' : ''}>
@@ -382,7 +403,9 @@ function App() {
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
               />
-              {licitacionesFiltradas.map((lic) => {
+              {licitacionesFiltradas
+                .filter(lic => !licitacionSeleccionada || lic.id === licitacionSeleccionada)
+                .map((lic) => {
                 const coords = obtenerCoordenadasSede(lic);
                 if (!coords) return null; // No mostrar si no tiene ubicación de sede
                 return (
@@ -393,12 +416,13 @@ function App() {
                       click: () => seleccionarLicitacion(lic.id),
                     }}
                   >
-                    <Tooltip direction="top" offset={[0, -20]} opacity={1}>
+                    <Tooltip direction="top" offset={[0, -20]} opacity={1} permanent={licitacionSeleccionada === lic.id}>
                       <div className="map-tooltip-content">
                         <strong>{lic.id}</strong>
                         <p>{lic.titulo.length > 60 ? lic.titulo.substring(0, 60) + '...' : lic.titulo}</p>
                         <span className="tooltip-badge">{lic.tipo || 'Sin tipo'}</span>
                         {lic.organo && <div style={{marginTop: '5px', fontSize: '0.85em', color: '#555'}}>📍 Sede: {lic.organo}</div>}
+                        {licitacionSeleccionada === lic.id && <div style={{marginTop: '5px', fontSize: '0.85em', color: '#0070f3', fontWeight: 'bold'}}>✨ Seleccionada (Click para deseleccionar)</div>}
                       </div>
                     </Tooltip>
                   </Marker>

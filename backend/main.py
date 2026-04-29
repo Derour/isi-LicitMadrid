@@ -13,12 +13,21 @@ async def lifespan(app: FastAPI):
     # Eliminar la BD antigua si existe para asegurar que se crea con el nuevo esquema 'tipo'
     db_path = DATABASE_URL.replace("sqlite:///", "")
     if os.path.exists(db_path):
-        os.remove(db_path)
-        print("[API] Base de datos antigua eliminada para actualizar esquema.")
+        try:
+            os.remove(db_path)
+            print("[API] Base de datos antigua eliminada para actualizar esquema.")
+        except PermissionError:
+            print("[API] No se pudo eliminar la base de datos (está en uso). Continuando...")
         
     # Inicializa la base de datos (crea las tablas si no existen)
     print("[API] Inicializando la Base de Datos SQLite...")
     init_db()
+    
+    # Inicializa y arranca el bot de Telegram
+    from telegram_bot import init_bot, start_bot, stop_bot
+    bot = init_bot()
+    if bot:
+        await start_bot()
     
     # Ejecuta un scrapeo inicial
     print("[API] Ejecutando extracción inicial...")
@@ -41,6 +50,9 @@ async def lifespan(app: FastAPI):
     # Apaga el scheduler al cerrar la API
     print("[API] Apagando Scheduler...")
     scheduler.shutdown()
+    
+    if bot:
+        await stop_bot()
 
 app = FastAPI(
     title="LicitMadrid API", 
