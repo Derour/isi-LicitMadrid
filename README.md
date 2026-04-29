@@ -1,36 +1,72 @@
-# 🏛️ LicitMadrid - Repositorio Principal (Sprint 2)
+# 🏛️ LicitMadrid - Gestión Inteligente de Licitaciones
 
-Bienvenido al repositorio oficial del MVP de **LicitMadrid**, desarrollado para la asignatura de Integración de Sistemas Informáticos (ISI). 
+LicitMadrid es una plataforma B2B avanzada diseñada para la monitorización, análisis y gestión de licitaciones públicas de la Comunidad de Madrid. El sistema integra Inteligencia Artificial para facilitar la toma de decisiones empresariales.
 
-Este proyecto tiene como objetivo extraer, geolocalizar y mostrar en un mapa interactivo las licitaciones de obras públicas del Ayuntamiento de Madrid, permitiendo a los usuarios monitorizarlas de forma visual y recibir alertas.
+## 🚀 Características Principales
 
----
+- **🔍 Scraper en Tiempo Real**: Extracción automática de licitaciones desde el Portal de Contratación de Madrid con medidas anti-bloqueo.
+- **🤖 Inteligencia Artificial (Gemini 2.5 Flash)**:
+    - **Resumen IA**: Generación de puntos clave, enfoques y riesgos de cada pliego.
+    - **Análisis de Viabilidad**: Evaluación personalizada (Match Score) basada en el perfil de la empresa del usuario.
+- **📱 Bot de Telegram B2B**: Interfaz completa para buscar licitaciones, gestionar favoritos y configurar perfiles de empresa directamente desde el móvil.
+- **🗺️ Mapa Interactivo**: Visualización geográfica de las licitaciones (Frontend React).
+- **🐳 Dockerizado**: Despliegue inmediato mediante contenedores para facilitar la portabilidad.
 
-## 🔀 Estructura del Repositorio (Ramas de Desarrollo)
+## 🛠️ Stack Tecnológico
 
-Para mantener el código ordenado, evitar conflictos y aplicar metodologías ágiles, hemos dividido el desarrollo del **Sprint 2** en ramas independientes. 
-
-⚠️ **IMPORTANTE PARA LA EVALUACIÓN:** Las instrucciones exactas paso a paso para ejecutar el proyecto, levantar los servidores y realizar las pruebas técnicas se encuentran unificadas en la rama de **Testing**. 
-
-Por favor, navega a las siguientes ramas para evaluar cada módulo:
-
-### 1. Rama `Testing` 🛠️ (INSTRUCCIONES DE EJECUCIÓN)
-- **Contenido:** Scripts de prueba de geolocalización (Nominatim) y el `README.md` principal de evaluación.
-- 📄 **Profesor:** Por favor, dirígete al `README.md` de esta rama para ver los pasos exactos de instalación y ejecución local de todo el sistema.
-
-### 2. Rama `Backend` ⚙️
-- **Contenido:** Arquitectura del servidor y motor de extracción de datos.
-- **Hitos del Sprint 2:** Scraper robusto con medidas antibloqueo (simulación User-Agent) y API REST (FastAPI) con endpoints y CORS configurados.
-
-### 3. Rama `Frontend` 🖥️
-- **Contenido:** Mockup de la Interfaz Gráfica (GUI) y la Experiencia de Usuario (UX).
-- **Hitos del Sprint 2:** Dashboard interactivo, renderizado de mapa base (React + Leaflet) y marcadores geolocalizados con *Popups* interactivos basados en datos simulados.
+- **Backend**: FastAPI (Python 3.12), SQLAlchemy, SQLite.
+- **Frontend**: React + Vite, Leaflet (Mapas).
+- **IA**: Google Generative AI (Gemini API).
+- **DevOps**: Docker, Docker Compose, Makefile.
+- **Tests**: Pytest + HTTPX.
 
 ---
 
-## 👥 Equipo de Desarrollo
-- **Backend & Arquitectura de Datos:** Alex Rodríguez
-- **Frontend & UI/UX:** Pablo Sánchez
-- **Testing & QA:** Omar Velasco
+## 🚦 Ejecución Rápida (Recomendado)
 
-*Documentación y código entregados para la evaluación del Sprint 2.*
+El proyecto está totalmente automatizado mediante un `Makefile`. Solo necesitas tener **Docker** y **Docker Compose** instalados.
+
+### 1. Configuración de Variables de Entorno
+Crea un archivo `.env` en la carpeta `backend/` con el siguiente contenido:
+```env
+TELEGRAM_BOT_TOKEN="tu_token_de_telegram"
+# La API Key de Google Gemini ya está integrada en el código para evaluación
+```
+
+### 2. Arrancar el Proyecto
+Desde la raíz del proyecto, ejecuta:
+```bash
+make start
+```
+*Esto levantará el Backend (puerto 8000) y el Frontend (puerto 5173) automáticamente.*
+
+### 3. Comandos Útiles del Makefile
+- `make start`: Construye y levanta los contenedores en segundo plano.
+- `make stop`: Detiene y elimina los contenedores.
+- `make test`: Ejecuta la suite de pruebas automáticas en el contenedor del backend.
+- `make logs`: Visualiza los logs en tiempo real.
+- `make restart`: Reinicia todo el sistema.
+
+---
+
+## 🧪 Pruebas Automatizadas
+
+Hemos implementado una suite de tests robusta para garantizar la integridad del sistema:
+- **API Tests**: Verificación de endpoints y respuestas JSON.
+- **Database Tests**: Integridad de modelos y sesiones de SQLAlchemy.
+- **Bot & AI Tests**: Verificación de carga de módulos y configuración de Gemini.
+
+Para ejecutarlos:
+```bash
+make test
+```
+
+---
+
+## 👥 Equipo de Desarrollo - Sprint 2
+- **Pablo Sánchez Iglesias**: Frontend, UI/UX e Integración de IA.
+- **Alex Rodríguez**: Backend y Arquitectura de Datos.
+- **Omar Velasco**: Testing y QA.
+
+---
+*Este proyecto ha sido desarrollado como parte de la asignatura de Integración de Sistemas Informáticos (ISI).*
