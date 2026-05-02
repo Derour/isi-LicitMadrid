@@ -5,7 +5,7 @@ LicitMadrid es una plataforma B2B avanzada diseñada para la monitorización, an
 ## 🚀 Características Principales
 
 - **🔍 Scraper en Tiempo Real**: Extracción automática de licitaciones desde el Portal de Contratación de Madrid con medidas anti-bloqueo.
-- **🤖 Inteligencia Artificial (Gemini 2.5 Flash)**:
+- **🤖 Inteligencia Artificial (Gemini 1.5 PRO)**:
     - **Resumen IA**: Generación de puntos clave, enfoques y riesgos de cada pliego.
     - **Análisis de Viabilidad**: Evaluación personalizada (Match Score) basada en el perfil de la empresa del usuario.
 - **📱 Bot de Telegram B2B**: Interfaz completa para buscar licitaciones, gestionar favoritos y configurar perfiles de empresa directamente desde el móvil.
